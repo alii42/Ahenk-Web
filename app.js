@@ -40,21 +40,18 @@ function modCard(m){return '<button class="module" data-module="'+m[0]+'"><span 
 function cardSummary(id,title,value,sub,icon){return '<button class="card summary-card" data-module="'+id+'"><div class="stat"><div><span>'+title+'</span><br><strong>'+esc(value)+'</strong><small>'+esc(sub)+'</small></div><div class="symbol">'+icon+'</div></div></button>'}
 function home(v){
 const tasks=arr('gorevler').filter(x=>x.date===today()),done=tasks.filter(x=>x.done).length;
-const quoteList=[
-'“Az ama devamlı olan, çok olup kesilenden hayırlıdır.”',
-'“Bugün yapabildiğin küçük bir iyilik, yarının güzel başlangıcıdır.”',
-'“Düzen, insanın kendisine verdiği sözdür.”',
-'“Her gün yeniden başlamak için bir fırsattır.”',
-'“Vaktini koru; çünkü ömür, vakitlerden ibarettir.”'
-];
-const dayIndex=Math.floor(new Date(today()).getTime()/86400000);
-const quote=quoteList[((dayIndex%quoteList.length)+quoteList.length)%quoteList.length];
+const plans=arr('gunluk_program').filter(x=>x.date===today()).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
+const quoteList=['“Az ama devamlı olan, çok olup kesilenden hayırlıdır.”','“Bugün yapabildiğin küçük bir iyilik, yarının güzel başlangıcıdır.”','“Düzen, insanın kendisine verdiği sözdür.”','“Her gün yeniden başlamak için bir fırsattır.”','“Vaktini koru; çünkü ömür, vakitlerden ibarettir.”'];
+const dayIndex=Math.floor(new Date(today()).getTime()/86400000),quote=quoteList[((dayIndex%quoteList.length)+quoteList.length)%quoteList.length];
 const quick=[['gorevler','✓ Günlük Görevler'],['gunluk_program','◷ Günlük Program'],['rutinler','☷ Rutinler'],['istatistikler','▥ Raporlar']];
+const programHtml=plans.length?'<div class="panel home-schedule">'+plans.slice(0,4).map(x=>'<div class="record"><b class="time">'+esc(x.start||'—')+'</b><div class="grow"><b>'+esc(x.title)+'</b><small>'+esc(x.section||'')+'</small></div></div>').join('')+(plans.length>4?'<button class="secondary small" data-module="gunluk_program">Tüm programı gör ('+plans.length+')</button>':'')+'</div>':'';
 v.innerHTML='<section class="welcome compact-welcome"><div><div class="eyebrow">BUGÜNÜN SÖZÜ</div><h2>'+quote+'</h2><p>'+new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+'</p></div><div class="mark">✦</div></section>'
 +section('Hızlı Erişim','Sık kullandığın alanlar')+'<div class="quickchips">'+quick.map(x=>'<button class="chip" data-module="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'
 +section('Günlük Görevler',done+'/'+tasks.length+' tamamlandı','<button class="iconbtn" data-module="gorevler" aria-label="Görevleri aç">↗</button>')
-+'<div class="panel">'+(tasks.length?tasks.map(x=>'<div class="record '+(x.done?'done':'')+'"><input type="checkbox" class="check" data-toggle="'+x.id+'" data-id="gorevler" '+(x.done?'checked':'')+'><div class="grow"><b>'+esc(x.title)+'</b><small>'+esc(x.category||'Genel')+' · '+esc(x.priority||'Orta')+'</small></div></div>').join(''):'<div class="empty">Bugün için görev yok.</div>')+'</div>';
-}function track(v){v.innerHTML=groups.map(g=>section(g.title,g.subtitle)+'<div class="module-grid">'+g.items.map(modCard).join('')+'</div>').join('')}
++'<div class="panel">'+(tasks.length?tasks.map(x=>'<div class="record '+(x.done?'done':'')+'"><input type="checkbox" class="check" data-toggle="'+x.id+'" data-id="gorevler" '+(x.done?'checked':'')+'><div class="grow"><b>'+esc(x.title)+'</b><small>'+esc(x.category||'Genel')+' · '+esc(x.priority||'Orta')+'</small></div></div>').join(''):'<div class="empty">Bugün için görev yok.</div>')+'</div>'
++(plans.length?section('Bugünün Programı',plans.length+' planlı kayıt','<button class="iconbtn" data-module="gunluk_program" aria-label="Programı aç">↗</button>')+programHtml:'');
+}
+function track(v){v.innerHTML=groups.map(g=>section(g.title,g.subtitle)+'<div class="module-grid">'+g.items.map(modCard).join('')+'</div>').join('')}
 function field(name,label,type,placeholder,required,extra){return '<label class="field-label">'+label+'<input class="field" name="'+name+'" type="'+(type||'text')+'" placeholder="'+(placeholder||'')+'" '+(required?'required':'')+' '+(extra||'')+'></label>'}
 function select(name,label,options){return '<label class="field-label">'+label+'<select class="field" name="'+name+'">'+options.map(x=>'<option>'+x+'</option>').join('')+'</select></label>'}
 function area(name,label,placeholder){return '<label class="field-label">'+label+'<textarea class="field" name="'+name+'" rows="3" placeholder="'+(placeholder||'')+'"></textarea></label>'}
