@@ -107,7 +107,7 @@ else if(tab==='schedule'){metric=schedule.length;chartTitle='Günlere göre prog
 else if(tab==='sport'){metric=minutes;chartTitle='Günlere göre egzersiz süresi (dk)';}
 else {metric=total.length;chartTitle='Günlük etkinlik yoğunluğu';}
 const days=[];for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1)){const k=key(d);days.push(k)}
-if(period==='day'&&days.length===1){for(let i=6;i>=0;i--){let d=new Date(from);d.setDate(d.getDate()-i);days[i]=key(d)}}
+if(period==='day'&&days.length===1){const recent=[];for(let i=6;i>=0;i--){let d=new Date(from);d.setDate(d.getDate()-i);recent.push(key(d))}days.splice(0,days.length,...recent)}
 chartData=days.map(k=>{let t=tasks.filter(x=>x.date===k),p=schedule.filter(x=>x.date===k),w=workouts.filter(x=>x.date===k);let value=tab==='tasks'?t.filter(x=>x.done).length:tab==='schedule'?p.length:tab==='sport'?w.reduce((n,x)=>n+(+x.duration||0),0):allMods().reduce((n,m)=>n+arr(m[0]).filter(x=>x.date===k).length,0);return {date:k,value}});
 const max=Math.max(1,...chartData.map(x=>x.value));
 const chart='<div class="report-chart"><div class="report-chart-bars">'+chartData.map(x=>'<div class="report-bar-col"><b>'+x.value+'</b><div class="report-bar-track"><i style="height:'+Math.max(3,x.value/max*100)+'%"></i></div><small>'+x.date.slice(8,10)+'/'+x.date.slice(5,7)+'</small></div>').join('')+'</div></div>';
