@@ -44,6 +44,23 @@
 .settings-choice-list{margin:8px 0 12px}
 .settings-choice-list .toggle-row{padding:11px 2px;border-bottom:1px solid var(--line)}
 .settings-content>.formgrid{margin:12px 0}
+
+.report-controls{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0}
+.report-controls .quickchips{margin:0 0 12px}
+.report-controls .field-label{display:block;max-width:260px;font-size:11px;color:var(--muted)}
+.report-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;margin:12px 0}
+.report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.report-kpis>div{background:var(--bg2);border-radius:12px;padding:11px 8px;min-width:0}
+.report-kpis b{display:block;font-size:19px;line-height:1.3}
+.report-kpis small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.report-chart{overflow-x:auto;padding:14px 2px 4px}
+.report-chart-bars{display:flex;align-items:stretch;gap:7px;min-width:max-content;height:160px}
+.report-bar-col{width:35px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.report-bar-col>b{font-size:10px;color:var(--muted);height:13px}
+.report-bar-track{height:112px;width:19px;border-radius:8px;background:var(--bg2);display:flex;align-items:flex-end;overflow:hidden}
+.report-bar-track i{display:block;width:100%;background:var(--primary);border-radius:8px;min-height:3px}
+.report-bar-col small{font-size:9px;color:var(--muted);white-space:nowrap}
+@media(max-width:480px){.report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.report-bar-col{width:31px}}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="brandmark">A</div><div><b>Ahenk</b><small>KİŞİSEL YAŞAM DÜZENİ</small></div></div><nav class="nav" id="sideNav"><button data-page="home" class="active"><span class="ico">⌂</span>Ana Sayfa</button><button data-page="track"><span class="ico">▦</span>Takip</button><button data-page="calendar"><span class="ico">▣</span>Takvim</button><button data-page="notes"><span class="ico">✎</span>Notlar</button><button data-page="settings"><span class="ico">⚙</span>Ayarlar</button></nav><div class="sidefoot">Veriler bu cihazda saklanır.</div></aside>
