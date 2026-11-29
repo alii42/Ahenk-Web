@@ -29,7 +29,22 @@
 .compact-welcome h2{font-size:18px;line-height:1.45;margin:7px 0}
 .compact-welcome p{font-size:12px}
 .quickchips .chip{padding:9px 12px}
-.report-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.report-line:last-child{border:0}.report-line b{font-size:15px}.report-line small{font-size:10px;color:var(--muted)}.report-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.report-grid{grid-template-columns:1fr}}</style></head>
+.report-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.report-line:last-child{border:0}.report-line b{font-size:15px}.report-line small{font-size:10px;color:var(--muted)}.report-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.report-grid{grid-template-columns:1fr}}
+.settings-section{background:var(--surface);border:1px solid var(--line);border-radius:17px;margin:12px 0;overflow:hidden}
+.settings-section summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 16px;cursor:pointer;min-height:64px}
+.settings-section summary::-webkit-details-marker{display:none}
+.settings-summary-text{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.settings-summary-text b{font-size:14px;font-weight:650}
+.settings-summary-text small{font-size:11px;color:var(--muted)}
+.settings-summary-meta{font-size:11px;color:var(--muted);white-space:nowrap}
+.settings-chevron{font-size:18px;color:var(--muted);transition:transform .18s}
+.settings-section[open] .settings-chevron{transform:rotate(180deg)}
+.settings-content{padding:0 14px 15px;border-top:1px solid var(--line)}
+.settings-content>.theme-grid{padding-top:13px}
+.settings-choice-list{margin:8px 0 12px}
+.settings-choice-list .toggle-row{padding:11px 2px;border-bottom:1px solid var(--line)}
+.settings-content>.formgrid{margin:12px 0}
+</style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="brandmark">A</div><div><b>Ahenk</b><small>KİŞİSEL YAŞAM DÜZENİ</small></div></div><nav class="nav" id="sideNav"><button data-page="home" class="active"><span class="ico">⌂</span>Ana Sayfa</button><button data-page="track"><span class="ico">▦</span>Takip</button><button data-page="calendar"><span class="ico">▣</span>Takvim</button><button data-page="notes"><span class="ico">✎</span>Notlar</button><button data-page="settings"><span class="ico">⚙</span>Ayarlar</button></nav><div class="sidefoot">Veriler bu cihazda saklanır.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow" id="eyebrow">AHENK</div><h1 id="pageTitle">Ana Sayfa</h1><div class="date" id="today"></div></div><div class="status">● Yerel kayıt açık</div></header><div id="view"></div></main>
